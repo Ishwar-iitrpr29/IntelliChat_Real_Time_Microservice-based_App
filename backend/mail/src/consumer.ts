@@ -5,13 +5,15 @@ dotenv.config();
 
 export const startSendOtpConsumer = async () => {
   try {
-    const connection = await amqp.connect({
-      protocol: "amqp",
-      hostname: process.env.Rabbitmq_Host,
-      port: 5672,
-      username: process.env.Rabbitmq_Username,
-      password: process.env.Rabbitmq_Password,
-    });
+    const connection = process.env.RABBITMQ_URL
+      ? await amqp.connect(process.env.RABBITMQ_URL)
+      : await amqp.connect({
+          protocol: "amqp",
+          hostname: process.env.Rabbitmq_Host,
+          port: 5672,
+          username: process.env.Rabbitmq_Username,
+          password: process.env.Rabbitmq_Password,
+        });
 
     const channel = await connection.createChannel();
 
@@ -31,7 +33,7 @@ export const startSendOtpConsumer = async () => {
             port: 465,
             secure: true, //for aws
             auth: {
-              user: process.env.USER,
+              user: process.env.EMAIL_USER,
               pass: process.env.PASSWORD,
             },
           });

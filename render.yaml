@@ -1,0 +1,58 @@
+services:
+  - type: web
+    name: intellichat-user-service
+    runtime: node
+    plan: free
+    rootDir: backend/user
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: RABBITMQ_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+  - type: web
+    name: intellichat-chat-service
+    runtime: node
+    plan: free
+    rootDir: backend/chat
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: USER_SERVICE
+        sync: false
+      - key: Cloud_Name
+        sync: false
+      - key: Api_Key
+        sync: false
+      - key: Api_Secret
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: intellichat-mail-service
+    runtime: node
+    plan: free
+    rootDir: backend/mail
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: RABBITMQ_URL
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: PASSWORD
+        sync: false

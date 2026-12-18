@@ -8,6 +8,12 @@ startSendOtpConsumer();
 
 const app = express();
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server is running on port ${process.env.PORT}`);
+app.get("/", (_req, res) => {
+  res.status(200).json({ status: "ok", service: "mail" });
+});
+
+const port = process.env.PORT || 5001;
+
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
 });
