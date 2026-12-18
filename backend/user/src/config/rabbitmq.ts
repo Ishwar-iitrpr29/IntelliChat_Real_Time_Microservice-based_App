@@ -24,6 +24,18 @@ export const connectRabbitMQ = async () => {
 
 export const publishToQueue = async (queueName: string, message: any) => {
   if (!channel) {
+    if (queueName === "send-otp" && process.env.MAIL_SERVICE_URL) {
+      const baseUrl = process.env.MAIL_SERVICE_URL.replace(/\/$/, "");
+      const res = await fetch(`${baseUrl}/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(message),
+      });
+      if (!res.ok) {
+        throw new Error(`Mail service HTTP fallback failed with status ${res.status}`);
+      }
+      return;
+    }
     console.log("Rabbitmq channel is not initalized");
     return;
   }
