@@ -10,6 +10,31 @@ export interface OtpMailPayload {
 }
 
 export const sendOtpEmail = async ({ to, subject, body }: OtpMailPayload) => {
+  if (process.env.BREVO_API_KEY) {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        "accept": "application/json",
+        "api-key": process.env.BREVO_API_KEY,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        sender: { name: "ChatApp", email: process.env.EMAIL_USER },
+        to: [{ email: to }],
+        subject,
+        textContent: body,
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Brevo API error (${res.status}): ${errText}`);
+    }
+
+    console.log(`OTP mail sent via Brevo to ${to}`);
+    return;
+  }
+
   const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,

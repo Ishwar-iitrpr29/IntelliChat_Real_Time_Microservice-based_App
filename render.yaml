@@ -58,3 +58,5 @@ services:
         sync: false
       - key: PASSWORD
         sync: false
+      - key: BREVO_API_KEY
+        sync: false
